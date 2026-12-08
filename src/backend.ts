@@ -178,11 +178,11 @@ export class EmscriptenFS extends Sync(FileSystem) {
 		}
 	}
 
-	public readSync(path: string, buffer: Uint8Array, offset: number, end: number): void {
+	public readSync(path: string, buffer: Uint8Array, offset: number, end: number): number {
 		try {
 			const stream = this.em.open(path, 'r');
 			try {
-				this.em.read(stream, buffer, 0, end - offset, offset);
+				return this.em.read(stream, buffer, 0, end - offset, offset);
 			} finally {
 				this.em.close(stream);
 			}
@@ -191,11 +191,11 @@ export class EmscriptenFS extends Sync(FileSystem) {
 		}
 	}
 
-	public writeSync(path: string, buffer: Uint8Array, offset: number): void {
+	public writeSync(path: string, buffer: Uint8Array, offset: number): number {
 		try {
 			const stream = this.em.open(path, 'r+');
 			try {
-				this.em.write(stream, buffer, 0, buffer.byteLength, offset);
+				return this.em.write(stream, buffer, 0, buffer.byteLength, offset);
 			} finally {
 				this.em.close(stream);
 			}
