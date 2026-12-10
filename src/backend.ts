@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 import type { Backend, CreationOptions, InodeLike } from '@zenfs/core';
 import { FileSystem, Inode, Sync } from '@zenfs/core';
-import { S_IFDIR, S_IFREG } from '@zenfs/core/constants';
 import { basename, dirname } from '@zenfs/core/path';
 import { Errno, Exception, strerror } from 'kerium';
 
@@ -62,6 +61,7 @@ export class EmscriptenFS extends Sync(FileSystem) {
 		try {
 			const stats = this.em.stat(path);
 			return new Inode({
+				ino: BigInt(stats.ino),
 				mode: stats.mode,
 				size: stats.size,
 				atimeMs: stats.atime.getTime(),
@@ -78,7 +78,8 @@ export class EmscriptenFS extends Sync(FileSystem) {
 			const node = this.em.createDataFile(dirname(path), basename(path), new Uint8Array(), true, true, true);
 			const stream = new this.em.FSStream();
 			stream.object = node;
-			return new Inode({ mode: options.mode | S_IFREG });
+			this.em.chmod(path, options.mode);
+			return this.statSync(path);
 		} catch (e) {
 			throw convertError(e, path);
 		}
@@ -103,7 +104,7 @@ export class EmscriptenFS extends Sync(FileSystem) {
 	public mkdirSync(path: string, options: CreationOptions): Inode {
 		try {
 			this.em.mkdir(path, options.mode);
-			return new Inode({ mode: options.mode | S_IFDIR });
+			return this.statSync(path);
 		} catch (e) {
 			throw convertError(e, path);
 		}
