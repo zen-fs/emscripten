@@ -6,6 +6,7 @@
 		"noEmit": true,
 		"rootDir": "..",
 		"lib": ["ESNext", "DOM"],
+		"types": ["node"],
 		"esModuleInterop": true,
 		"allowSyntheticDefaultImports": true
 	},
