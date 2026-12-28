@@ -9,5 +9,6 @@ build
 !.github
 !.vscode
 !.gitignore
+!.oxlintrc.json
 !.prettierignore
 !.gitattributes

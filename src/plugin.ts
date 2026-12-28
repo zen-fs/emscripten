@@ -66,7 +66,7 @@ export default class EmscriptenPlugin implements EmscriptenNodeFS {
 		return node;
 	}
 
-	/* eslint-disable @typescript-eslint/no-explicit-any */
+	/* oxlint-disable typescript/no-explicit-any */
 	public getMode(path: string): number {
 		let stat: Stats;
 		try {
@@ -308,6 +308,6 @@ export default class EmscriptenPlugin implements EmscriptenNodeFS {
 			stream.position = position;
 			return position;
 		},
-		/* eslint-enable @typescript-eslint/no-explicit-any */
+		/* oxlint-enable typescript/no-explicit-any */
 	};
 }

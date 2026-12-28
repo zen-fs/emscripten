@@ -38,6 +38,7 @@ const hashed: EmFS.FSNode[] = [];
 
 // FS.nameTable and friends, straight out of emscripten's src/lib/libfs.js, since
 // what the cache is worth can't be seen without the thing that reads it.
+// oxlint-disable-next-line unicorn/no-new-array
 const nameTable: (EmFS.FSNode | undefined)[] = new Array(4096);
 
 function hashName(parentid: number, name: string): number {

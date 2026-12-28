@@ -232,6 +232,5 @@ const _Emscripten = {
 	},
 } satisfies Backend<EmscriptenFS, EmscriptenOptions>;
 type _Emscripten = typeof _Emscripten;
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
 interface Emscripten extends _Emscripten {}
 export const Emscripten: Emscripten = _Emscripten;
